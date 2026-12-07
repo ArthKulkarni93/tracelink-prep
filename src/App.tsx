@@ -31,7 +31,7 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
           <button onClick={() => go('overview')} className="text-left">
             <div className="text-[15px] font-semibold tracking-tight">TraceLink Interview Prep</div>
-            <div className="text-xs text-zinc-500 dark:text-zinc-400">SDE internship · OA, DSA, OOP, DBMS, design, HR</div>
+            <div className="text-xs text-zinc-500 dark:text-zinc-400">SDE &amp; AI internship · OA, DSA, OOP, DBMS, AI/LLM/agents, HR</div>
           </button>
           <div className="ml-auto hidden items-center gap-2 sm:flex" title={`${doneCount} of ${questions.length} done`}>
             <div className="h-1.5 w-32 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">

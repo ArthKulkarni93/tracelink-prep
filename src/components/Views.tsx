@@ -25,16 +25,18 @@ interface Progress {
 
 export function Overview({ go, ...p }: Progress & { go: (view: string, param?: string) => void }) {
   const reported = questions.filter((q) => q.evidence === 'reported').length
+  const jd = questions.filter((q) => q.evidence === 'jd').length
   const hot = questions.filter((q) => q.hot)
   const hotDone = hot.filter((q) => p.done.has(q.id)).length
 
   return (
     <div className="flex flex-col gap-8">
-      <section className="grid gap-3 sm:grid-cols-4">
+      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {[
           { n: reported, l: 'questions actually asked at TraceLink' },
-          { n: questions.length - reported, l: 'prep questions around them' },
-          { n: sources.length, l: 'source write-ups, each linked' },
+          { n: jd, l: 'required in TraceLink AI job posts' },
+          { n: questions.length - reported - jd, l: 'prep questions around them' },
+          { n: sources.length, l: 'sources, each linked' },
           { n: `${hotDone}/${hot.length}`, l: 'high-yield done' },
         ].map((s) => (
           <Card key={s.l}>
@@ -70,6 +72,7 @@ export function Overview({ go, ...p }: Progress & { go: (view: string, param?: s
             const qs = questions.filter((q) => q.category === c.id)
             const done = qs.filter((q) => p.done.has(q.id)).length
             const rep = qs.filter((q) => q.evidence === 'reported').length
+            const job = qs.filter((q) => q.evidence === 'jd').length
             return (
               <button key={c.id} onClick={() => go('questions', c.id)} className="text-left">
                 <Card className="h-full transition-colors hover:border-indigo-300 dark:hover:border-indigo-700">
@@ -79,8 +82,9 @@ export function Overview({ go, ...p }: Progress & { go: (view: string, param?: s
                   </div>
                   <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{c.blurb}</p>
                   <div className="mt-3 flex items-center gap-2 text-xs text-zinc-500">
-                    <Badge tone="indigo">{rep} asked</Badge>
-                    <Badge>{qs.length - rep} prep</Badge>
+                    {rep > 0 && <Badge tone="indigo">{rep} asked</Badge>}
+                    {job > 0 && <Badge tone="violet">{job} job-post</Badge>}
+                    {qs.length - rep - job > 0 && <Badge>{qs.length - rep - job} prep</Badge>}
                     <span className="ml-auto tabular-nums">
                       {done}/{qs.length}
                     </span>
@@ -133,7 +137,11 @@ export function Overview({ go, ...p }: Progress & { go: (view: string, param?: s
                   under "Asked in".
                 </li>
                 <li>
-                  <Badge>Prep</Badge> means it was not seen word for word, but it is the standard follow-up to something TraceLink did ask.
+                  <Badge tone="violet">In TraceLink AI job posts</Badge> means no interview write-up has mentioned it yet, but TraceLink's own
+                  Pune AI job postings (Agentic AI Engineer, ML Engineer – Agentic Systems Validation, SDET – Agentic AI) list it as a requirement.
+                </li>
+                <li>
+                  <Badge>Prep</Badge> means it was not seen word for word, but it is the standard follow-up to something TraceLink did ask or require.
                 </li>
                 <li>
                   LeetCode, Glassdoor, AmbitionBox and Medium block automated readers, so details from them came from search-engine excerpts (
@@ -164,7 +172,7 @@ export function Experiences({ go }: { go: (view: string, param?: string) => void
 
   const qCount = useMemo(() => {
     const m = new Map<string, number>()
-    for (const q of questions) for (const s of q.sources) if (q.evidence === 'reported') m.set(s, (m.get(s) ?? 0) + 1)
+    for (const q of questions) for (const s of q.sources) if (q.evidence !== 'prep') m.set(s, (m.get(s) ?? 0) + 1)
     return m
   }, [])
 
@@ -243,7 +251,7 @@ function ExperienceCard({ s, count, go }: { s: Source; count: number; go: (view:
 export function SourceQuestions({ id, go, ...p }: Progress & { id: string; go: (view: string, param?: string) => void }) {
   const s = sourceById[id]
   if (!s) return <p className="text-sm text-zinc-500">Unknown source.</p>
-  const qs = questions.filter((q) => q.evidence === 'reported' && q.sources.includes(id))
+  const qs = questions.filter((q) => q.evidence !== 'prep' && q.sources.includes(id))
   return (
     <div className="flex flex-col gap-4">
       <button onClick={() => go('experiences')} className="self-start text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">

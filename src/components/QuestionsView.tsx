@@ -4,7 +4,9 @@ import { categories, categoryById, questions, type CategoryId, type Question } f
 import { QuestionCard } from './QuestionCard'
 import { cx } from './ui'
 
-type Evidence = 'all' | 'reported' | 'prep'
+type Evidence = 'all' | 'reported' | 'jd' | 'prep'
+
+const evidenceRank = { reported: 0, jd: 1, prep: 2 } as const
 type Status = 'all' | 'todo' | 'done' | 'starred'
 
 interface Props {
@@ -68,9 +70,9 @@ export function QuestionsView({ category, onCategory, done, starred, toggleDone,
     [category, evidence, status, hotOnly, term, done, starred],
   )
 
-  // reported first, then prep – keeps the "real" questions on top
+  // reported first, then job-post requirements, then prep – keeps the strongest evidence on top
   const sorted = useMemo(
-    () => [...filtered].sort((a, b) => Number(b.evidence === 'reported') - Number(a.evidence === 'reported')),
+    () => [...filtered].sort((a, b) => evidenceRank[a.evidence] - evidenceRank[b.evidence]),
     [filtered],
   )
 
@@ -155,6 +157,7 @@ export function QuestionsView({ category, onCategory, done, starred, toggleDone,
               options={[
                 ['all', 'All'],
                 ['reported', 'Asked at TraceLink'],
+                ['jd', 'In AI job posts'],
                 ['prep', 'Prep'],
               ]}
             />

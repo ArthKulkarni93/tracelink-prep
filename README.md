@@ -16,7 +16,8 @@ npm run build    # static site in dist/
 - `src/data/q-coding.ts`: OA + DSA questions.
 - `src/data/q-core.ts`: OOP & Java, SQL & DBMS, OS & networks.
 - `src/data/q-other.ts`: design, DevOps, projects, puzzles, HR, SDET.
-- Each question has `evidence: 'reported' | 'prep'`. `reported` means it appears in a TraceLink write-up; `prep` means it's the standard follow-up to something that was asked.
+- `src/data/q-ai.ts`: ML & deep learning, transformers & LLMs, RAG & agentic AI.
+- Each question has `evidence: 'reported' | 'jd' | 'prep'`. `reported` means it appears in a TraceLink interview write-up; `jd` means a TraceLink job posting (e.g. the Pune Agentic AI Engineer role) explicitly requires it; `prep` means it's the standard follow-up to something that was asked or required.
 
 To add a question you find later, append an object to the right `q-*.ts` file and reference a source id (add the source to `sources.ts` first if it's new).
 

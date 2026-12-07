@@ -267,6 +267,66 @@ export const sources: Source[] = [
     summary:
       'The page says it is an AI-assisted draft not checked by editors, with no candidate experiences. Six domain-flavoured questions; treat as low confidence.',
   },
+  // ───────── TraceLink AI job postings (what they hire for, not interview reports) ─────────
+  {
+    id: 'job-agentic-ai',
+    site: 'Job posting',
+    title: 'TraceLink – Agentic AI Engineer (entry level)',
+    url: 'https://jobs.volitioncapital.com/companies/tracelink/jobs/71815599-agentic-ai-engineer',
+    role: 'Agentic AI Engineer (0–2 yrs, internships count)',
+    when: '2026 (now closed)',
+    location: 'Pune',
+    status: 'read',
+    summary:
+      'Build agentic/GenAI systems that automate supply-chain workflows, in Python and/or Java. Multi-agent workflows (tool execution, routing, collaboration, orchestration); evaluation datasets, regression testing, behaviour monitoring; RAG pipelines, grounding, retrieval quality; lightweight fine-tuning of small language models and RL-inspired improvement loops. Required: Python/Java, AWS/GCP/Azure, LLMs, agent workflows, tool calling, multi-step reasoning, APIs, basic distributed systems, DSA. Preferred: embedding/hybrid search, reranking, relevance evaluation, SLM fine-tuning, RL for language systems, event-driven systems.',
+  },
+  {
+    id: 'job-ml-validation',
+    site: 'Job posting',
+    title: 'TraceLink – ML Engineer, Agentic Systems Validation',
+    url: 'https://jobs.volitioncapital.com/companies/tracelink/jobs/66129062-ml-engineer-agentic-systems-validation',
+    role: 'ML Engineer – Agentic Systems Validation (0–2 yrs)',
+    when: '2026 (now closed)',
+    location: 'Pune',
+    status: 'read',
+    summary:
+      'An SDET role inside the ML/AI team. End-to-end testing of multi-agent workflows: multi-step execution, tool/API-call correctness, context and state transitions, retry/fallback behaviour. Golden datasets, repeatable evaluation scenarios, CI regression. Must understand why LLM behaviour varies between runs; plan → tool use → observation → iteration loops; testing with golden tests, mocked tools, replayable scenarios and evaluation-based assertions instead of exact string matching. Nice to have: observability (Datadog, Grafana, ELK, OpenTelemetry) and AI safety (prompt injection, data leakage).',
+  },
+  {
+    id: 'job-sdet-ai',
+    site: 'Job posting',
+    title: 'TraceLink – Software Engineer in Test III, Agentic AI',
+    url: 'https://jobs.volitioncapital.com/companies/tracelink/jobs/71815604-software-engineer-in-test-iii-agentic-ai',
+    role: 'SDET III – Agentic AI (2–5 yrs)',
+    when: '2026 (now closed)',
+    location: 'Pune',
+    status: 'read',
+    summary:
+      'Java/TypeScript test automation for the TraceLink platform at millions of transactions a day. AI-specific asks: basic understanding of LLMs and GenAI; testing LLM apps (prompt validation, response evaluation); multi-agent orchestration, tool usage, chaining; AI test scenarios (edge cases, hallucination detection, output consistency); LLM metrics – accuracy, relevance, latency, robustness.',
+  },
+  {
+    id: 'job-senior-ml',
+    site: 'Job posting',
+    title: 'TraceLink – Senior ML Engineer, GenAI & ML Systems',
+    url: 'https://builtin.com/job/senior-applied-scientist-genai-ml-systems/8344263',
+    role: 'Senior ML Engineer (6+ yrs)',
+    when: '2026 (now closed)',
+    location: 'Pune',
+    status: 'read',
+    summary:
+      'Shows where the AI team is heading: multi-agent systems (planning, tool execution, long-term memory, supervision), advanced RAG (hybrid retrieval, reranking, grounding, citations, context-window optimisation), evaluation of non-deterministic AI (simulation-based testing, regression for probabilistic outputs), LLM/SLM fine-tuning, AI observability (agent tracing, prompt and tool auditing), RL/reward modelling, LangGraph/AutoGen/CrewAI/Semantic Kernel, governance in regulated environments.',
+  },
+  {
+    id: 'tl-opus-agents',
+    site: 'TraceLink',
+    title: 'TraceLink launches OPUS Agents (press release)',
+    url: 'https://www.tracelink.com/about/news-room/tracelink-launches-opus-agents-and-creates-new-paradigm-supply-chain-management',
+    role: 'Company news',
+    when: 'Apr 2026',
+    status: 'excerpt',
+    summary:
+      'OPUS Agents are no-code enterprise AI agents that work across the end-to-end supply network: "governed AI agents" operating alongside human teams as digital teammates. Follows "Agentic Orchestration", unveiled at FutureLink Barcelona in Oct 2025, where a session presented an Intention–Objective–Task–Decision (IOTD) framework for trustworthy agent behaviour.',
+  },
 ]
 
 export const sourceById = Object.fromEntries(sources.map((s) => [s.id, s])) as Record<string, Source>

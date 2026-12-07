@@ -5,6 +5,9 @@ export type CategoryId =
   | 'dbms'
   | 'oscn'
   | 'design'
+  | 'ml'
+  | 'llm'
+  | 'agents'
   | 'devops'
   | 'projects'
   | 'puzzles'
@@ -20,9 +23,10 @@ export interface Category {
 
 /**
  * reported – this exact question/topic shows up in a TraceLink interview write-up (see sources)
- * prep     – not seen verbatim, but the standard follow-up to something TraceLink did ask
+ * jd       – not seen in an interview write-up, but explicitly required in a TraceLink job posting
+ * prep     – not seen verbatim, but the standard follow-up to something TraceLink did ask or require
  */
-export type Evidence = 'reported' | 'prep'
+export type Evidence = 'reported' | 'jd' | 'prep'
 
 export type Round = 'OA' | 'Technical' | 'Managerial' | 'HR' | 'Any'
 
@@ -61,7 +65,16 @@ export type ReadStatus = 'read' | 'excerpt'
 
 export interface Source {
   id: string
-  site: 'LeetCode' | 'GeeksforGeeks' | 'Glassdoor' | 'AmbitionBox' | 'Medium' | 'SoftwareTestingo' | 'JustCrackInterview' | 'TraceLink'
+  site:
+    | 'LeetCode'
+    | 'GeeksforGeeks'
+    | 'Glassdoor'
+    | 'AmbitionBox'
+    | 'Medium'
+    | 'SoftwareTestingo'
+    | 'JustCrackInterview'
+    | 'TraceLink'
+    | 'Job posting'
   title: string
   url: string
   role: string

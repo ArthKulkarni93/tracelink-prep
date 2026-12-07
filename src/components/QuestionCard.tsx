@@ -64,6 +64,10 @@ export function QuestionCard({ q, done, starred, onToggleDone, onToggleStar, sho
               <Badge tone="indigo" title="This question/topic appears in a TraceLink interview write-up">
                 Asked at TraceLink
               </Badge>
+            ) : q.evidence === 'jd' ? (
+              <Badge tone="violet" title="Not in interview write-ups yet, but explicitly required in a TraceLink job posting">
+                In TraceLink AI job posts
+              </Badge>
             ) : (
               <Badge tone="gray" title="Not seen verbatim – the standard follow-up to something TraceLink did ask">
                 Prep
@@ -99,7 +103,9 @@ export function QuestionCard({ q, done, starred, onToggleDone, onToggleStar, sho
           )}
 
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-            <span className="text-xs font-medium uppercase tracking-wide text-zinc-400">{reported ? 'Asked in' : 'Based on'}</span>
+            <span className="text-xs font-medium uppercase tracking-wide text-zinc-400">
+              {reported ? 'Asked in' : q.evidence === 'jd' ? 'From job post' : 'Based on'}
+            </span>
             {q.sources.map((id) => {
               const s = sourceById[id]
               if (!s) return null
@@ -119,7 +125,7 @@ export function QuestionCard({ q, done, starred, onToggleDone, onToggleStar, sho
             {open ? 'Hide approach' : 'Show approach / answer'}
           </button>
           {open && (
-            <div className="mt-2 rounded-lg bg-zinc-50 p-3 text-sm leading-relaxed text-zinc-800 dark:bg-zinc-800/60 dark:text-zinc-200">
+            <div className="mt-2 whitespace-pre-line rounded-lg bg-zinc-50 p-3 text-sm leading-relaxed text-zinc-800 dark:bg-zinc-800/60 dark:text-zinc-200">
               {q.answer}
               {q.why && <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">Why it's here: {q.why}</p>}
             </div>
